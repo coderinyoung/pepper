@@ -6,6 +6,8 @@ from fastapi import FastAPI
 # model inherits from. Both are defined in database.py.
 from database import engine, Base
 
+from models import Plant
+
 # Once models.py exists, import it here (e.g. `import models`) BEFORE the
 # create_all() call below. Importing the module is what registers each table on
 # `Base.metadata`; if we skip it, create_all() has nothing to create.

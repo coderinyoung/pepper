@@ -4,6 +4,4 @@ __pycache__/
 *.db
 .env
 .DS_Store
-notes/
 .vscode/
-CLAUDE.md

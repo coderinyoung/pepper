@@ -4,19 +4,19 @@ import { supabase } from "./lib/supabaseClient";
 import "./App.css";
 
 function Sign_up() {
-  const [errorMsg, setErrorMsg] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
 
   async function Signup(event) {
     event.preventDefault();
     const { error } = await supabase.auth.signUp({
       email,
       password,
-    });
+    })
       
     if (error !== null){
-      setErrorMsg(error.message);
+      setErrorMsg(error.message)
     }
   }
 

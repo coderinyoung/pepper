@@ -1,48 +1,67 @@
 import { useEffect, useState } from "react";
 import { supabase } from "./lib/supabaseClient";
+import Login from "./login.jsx";
+import Signup from "./signup.jsx";
+import Mainpage from "./Main-page.jsx";
 
 import "./App.css";
 
 function Form() {
+  const [formOpt, setFormOpt] = useState(false);
+  const [sessionState, setSessionState] = useState(false);
 
-  const [errorMsg, setErrorMsg] = useState('');
-  async function Signup(event) {
-    event.preventDefault();
-    const form = event.target;
-    const formData = new FormData(form);
-    const email = formData.get("email");
-    const password = formData.get("password");
-    const { data, error } = await supabase.auth.signUp({
-      email: email,
-      password: password,
+  useEffect(() => {
+    const {data} = supabase.auth.onAuthStateChange((event, session) => {
+      if (session) {
+        setSessionState(true) 
+      }
+      else 
+        {setSessionState(false) 
+        }
     });
-      
-    if (error !== null){
-      setErrorMsg(error.message);
+
+    return () => {
+      data.subscription.unsubscribe()
     }
+  }, []);
+
+    function Option (){
+    return(
+      <div>
+       <button type="button" onClick={(e) => setFormOpt(false)}>
+        Sign up
+      </button>
+      <button type="button" onClick={(e) => setFormOpt(true)}>
+        Login
+      </button>{" "}
+      <br />
+      </div>
+    );
   }
 
+
+  function FormOpt (formOpt){
+    if (formOpt){
+      return(
+        <>
+        <Option />
+        <Login />
+        </>
+      )
+    }
+    return(
+      <>
+      <Option />
+      <Signup />
+      </>
+    )
+  }
+
+
   return (
-    <>
-      <div>
-        <form onSubmit={Signup}>
-          <label>
-            Email :
-            <input name="email" type="email" />
-          </label>
-          <label>
-            <br />
-            Password :
-            <input name="password" type="password" />
-          </label>{" "}
-          <br />
-          <button type="submit">Sign up</button>
-          <p>
-            {errorMsg}
-          </p>
-        </form>
-      </div>
-    </>
+    <div>
+      {sessionState ? <Mainpage /> : ( FormOpt(formOpt))}
+    </div>
   );
 }
 

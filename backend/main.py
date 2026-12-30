@@ -4,7 +4,7 @@ from fastapi import FastAPI
 
 # `engine` is our connection to the database; `Base` is the class every table
 # model inherits from. Both are defined in database.py.
-from database import engine, Base
+from database import engine, Base, get_db
 
 from models import Plant, Profile
 import os
@@ -14,6 +14,8 @@ load_dotenv()
 from typing import Annotated
 from auth import get_current_user_id
 from fastapi import Depends
+
+from sqlalchemy.orm import Session
 # Once models.py exists, import it here (e.g. `import models`) BEFORE the
 # create_all() call below. Importing the module is what registers each table on
 # `Base.metadata`; if we skip it, create_all() has nothing to create.
@@ -35,6 +37,10 @@ def health_check():
     return {"status": "ok"}
 
 @app.get("/me")
-def me( user_id : Annotated[str ,Depends(get_current_user_id)]):
-    
-    return {"user_id" : user_id}
+def me( user_id : Annotated[str ,Depends(get_current_user_id)], db : Annotated[Session, Depends(get_db) ]):
+    if (db.get(Profile , user_id ) == None):
+        new = Profile(id = user_id)
+        db.add(new)
+        db.commit()
+        db.refresh(new)
+    return db.get(Profile , user_id )

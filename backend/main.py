@@ -7,10 +7,17 @@ from fastapi import FastAPI
 from database import engine, Base
 
 from models import Plant, Profile
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
+from typing import Annotated
+from auth import get_current_user_id
+from fastapi import Depends
 # Once models.py exists, import it here (e.g. `import models`) BEFORE the
 # create_all() call below. Importing the module is what registers each table on
 # `Base.metadata`; if we skip it, create_all() has nothing to create.
+
 
 app = FastAPI()
 
@@ -26,4 +33,7 @@ def health_check():
     # A cheap endpoint that just proves the server is up and responding.
     # This is build step 1's "health check working".
     return {"status": "ok"}
-    
+
+@app.get("/me")
+def me( user_id : Annotated[str ,Depends(get_current_user_id)]):
+    return {"user_id" : user_id}

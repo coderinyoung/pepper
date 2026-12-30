@@ -36,4 +36,5 @@ def health_check():
 
 @app.get("/me")
 def me( user_id : Annotated[str ,Depends(get_current_user_id)]):
+    
     return {"user_id" : user_id}

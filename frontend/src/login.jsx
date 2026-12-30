@@ -25,7 +25,7 @@ function Login() {
   return (
     <>
       <div>
-        <form onSubmit={Signin} onClick={(e) => setErrorMsg(null)}>
+        <form onSubmit={Signin} onClick={() => setErrorMsg(null)}>
           <h1>login page</h1>
           <label>
             Email :

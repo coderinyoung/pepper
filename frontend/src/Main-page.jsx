@@ -7,6 +7,7 @@ function Mainpage() {
 
   async function SignOut (){
     const { error } = await supabase.auth.signOut()
+    console.log(error)
   }
 
 

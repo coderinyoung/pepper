@@ -1,3 +1,6 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -6,9 +9,6 @@ from database import engine, Base, get_db
 
 from models import Plant, Profile
 import os
-
-from dotenv import load_dotenv
-load_dotenv()
 
 from typing import Annotated
 from auth import get_current_user_id

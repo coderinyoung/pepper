@@ -1,111 +1,691 @@
+/* Poppins is a bold, round font, loaded from Google Fonts. */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+/* Every colour in the app. A name that starts with -- is a CSS variable, and
+   you use it with var(), like color: var(--leaf). Change a colour here and it
+   changes everywhere. */
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --shell: #fbfaf6;     /* white with a hint of beige: every page */
+  --ink: #14211b;       /* text: a very dark green, softer than black */
+  --ink-soft: #4f5f56;  /* less important text */
+  --line: #778777;      /* input borders, dark enough to see easily */
+  --leaf: #2f9560;      /* the main green: circles and garden tiles */
+  --leaf-deep: #237a4e; /* a deeper green, behind white text */
+  --forest: #123c29;    /* the darkest green: buttons you press */
+  --mist: #e9f0e6;      /* pale green for calm areas */
+  --chili: #ae3529;     /* error messages only */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+/* ---------- The whole page ---------- */
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+/* border-box counts padding as part of an element's width, so "width: 100%"
+   never sticks out of its parent. * alone misses ::before and ::after. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
+  background: var(--shell);
+  color: var(--ink);
+  font-family: "Poppins", system-ui, sans-serif;
+  line-height: 1.5;
 }
 
+/* #root is the div in index.html that React fills. */
 #root {
-  width: 1126px;
-  max-width: 100%;
+  max-width: 60rem;
   margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  padding: 5.5rem 1.25rem 2rem;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+/* The logo in the top left corner of every page. ::before adds it from CSS, so
+   your JSX doesn't change. The path starts from this file's folder. */
+body::before {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: url("./logo.svg") center / contain no-repeat;
+  content: "";
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ---------- Buttons and inputs ---------- */
+
+/* They ignore the page's font unless you tell them to use it. */
+button,
+input {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* :not([class]) means "without a className". So these are the normal look, and
+   a button or input with its own class starts from a blank one.
+   2.75rem is 44px, tall enough to tap easily. */
+button:not([class]) {
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--forest);
+  color: white;
+  font-weight: 600;
+}
+
+button:not([class]):hover {
+  background: var(--leaf-deep);
+}
+
+/* Keep the text at 1rem or more. Smaller makes iPhones zoom in on tap. */
+input:not([class]) {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.375rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: white;
+  font-size: 1rem;
+}
+
+/* A clear outline for people who move around with the keyboard. */
+:focus-visible {
+  outline: 2px solid var(--leaf-deep);
+  outline-offset: 2px;
+}
+
+/* ---------- Login and sign-up ---------- */
+
+/* :has() picks an element by what's inside it, so body:has(form) only matches
+   while a form is showing. That's how this works without any class names. */
+body:has(form) #root {
+  width: 100%;
+  max-width: 26.5rem;
+}
+
+/* The box with your two buttons: the div just before the one with the form. */
+div:has(+ div > form) {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 2rem;
+  padding: 0.25rem;
+  border-radius: 0.875rem;
+  background: var(--mist);
+}
+
+/* flex: 1 shares the space equally between the two buttons. */
+div:has(+ div > form) button:not([class]) {
+  flex: 1;
+  background: none;
+  color: var(--forest);
+}
+
+div:has(+ div > form) button:not([class]):hover {
+  background: white;
+}
+
+/* The button for the form you're on. */
+div:has(+ div > form) button[aria-pressed="true"] {
+  background: white;
+  color: var(--ink);
+}
+
+/* grid with a gap puts the same space between every field. */
+form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+label input {
+  font-weight: 400;
+}
+
+/* The gap does the spacing now, so your <br /> tags aren't needed. */
+form br,
+div:has(+ div > form) br {
+  display: none;
+}
+
+/* The error message. :empty hides it when there's nothing to say. */
+form p {
+  color: var(--chili);
+  font-weight: 600;
+}
+
+form p:empty {
+  display: none;
+}
+
+/* On a laptop, the form sits beside a big green panel. ::after adds the panel
+   from CSS, with nothing extra in the HTML. */
+@media (min-width: 1024px) {
+  body:has(form) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    min-height: 100dvh;
+  }
+
+  /* The same space above and below, so the form sits in the middle. */
+  body:has(form) #root {
+    padding-block: 5.5rem;
+  }
+
+  body:has(form)::after {
+    display: grid;
+    place-items: center;
+    height: calc(100dvh - 2rem);
+    margin: 1rem;
+    border-radius: 1.5rem;
+    background: var(--leaf);
+    color: white;
+    font-size: 5rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    content: "Pepper";
   }
 }
-p {
-  margin: 0;
+
+/* ---------- Main page ---------- */
+
+/* The box with your profile: a div that comes after an h1. anywhere lets the
+   long id wrap instead of running off a phone screen. */
+h1 ~ div:not([class]) {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  background: var(--mist);
+  overflow-wrap: anywhere;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+/* =====================================================================
+   For the pages you build next. Nothing below does anything until you use
+   the class name, like <ul className="grid">.
+   ===================================================================== */
+
+/* ---------- Small pieces ---------- */
+
+/* A round button with only an icon in it. */
+.btn-round {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--forest);
+  color: white;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.btn-round:hover {
+  background: var(--leaf-deep);
+}
+
+/* The same button for dark backgrounds. */
+.btn-round-light,
+.btn-round-light:hover {
+  background: var(--shell);
+  color: var(--forest);
+}
+
+.plant-name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.small-text {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+/* Hides words from the screen but not from screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- The menu ---------- */
+
+/* On a phone the menu sticks to the bottom, near your thumb. */
+.nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  padding: 0.25rem 0.5rem;
+  border-top: 1px solid var(--mist);
+  background: var(--shell);
+  /* Keeps it clear of the line at the bottom of newer iPhones. */
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom));
+}
+
+.nav-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  min-height: 3.5rem;
+  border-radius: 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.nav-item:hover {
+  color: var(--ink);
+}
+
+/* Square brackets pick elements by attribute: here, the open page's button. */
+.nav-item[aria-current="page"] {
+  color: var(--leaf-deep);
+}
+
+.nav-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* From 768px wide, the menu moves into the header beside the logo. */
+@media (min-width: 768px) {
+  .page {
+    padding-bottom: 3rem;
+  }
+
+  .nav {
+    position: static;
+    gap: 0.25rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .nav-item {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    font-size: 1rem;
+  }
+
+  .nav-item[aria-current="page"] {
+    background: var(--mist);
+    color: var(--forest);
+  }
+
+  .nav-icon {
+    display: none;
+  }
+}
+
+/* ---------- Plant photos ---------- */
+
+/* contain shows the whole plant without stretching it, and bottom stands it on
+   the lower edge, so photos of any shape line up. */
+img {
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* A small plant icon, until there's a photo in public/plants. */
+.photo-missing {
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+.photo-missing svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* ---------- Today ---------- */
+
+.day {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.weather {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* A row you can swipe. The negative margins let it run to the screen's edge. */
+.today-list,
+.upcoming {
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  margin: 1rem -1.25rem 0;
+  padding: 0 1.25rem 0.5rem;
+  overflow-x: auto;
+}
+
+.task {
+  display: block;
+  cursor: pointer;
+}
+
+/* --size is a variable for this circle only. The box is taller than the circle
+   so a plant can grow out of the top, and the round bottom corners cut it off
+   along the circle's edge. */
+.circle {
+  --size: 11rem;
+  position: relative;
+  display: block;
+  width: var(--size);
+  height: calc(var(--size) * 1.3);
+  overflow: hidden;
+  border-radius: 0 0 calc(var(--size) / 2) calc(var(--size) / 2);
+}
+
+.circle-small {
+  --size: 6rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ::before adds a shape from CSS, with nothing extra in the HTML. This one is
+   the green circle behind the plant. */
+.circle::before {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--leaf);
+  content: "";
+}
+
+.circle-photo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.circle .photo-missing {
+  height: var(--size);
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 11rem;
+  margin-top: 0.875rem;
+}
+
+/* The drop and the tick sit on the round checkbox, and only one shows. */
+.water {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+}
+
+/* appearance: none removes the browser's own square so we can draw a circle. */
+.water-box {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--forest);
+  appearance: none;
+  cursor: pointer;
+}
+
+.water-icon {
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: white;
+  pointer-events: none;
+}
+
+.water-tick {
+  color: var(--forest);
+  stroke-width: 3;
+  opacity: 0;
+}
+
+/* :has(:checked) means "when something inside me is ticked". The plant fades
+   but stays, so you can see what you've done and untick a mistake. */
+.task:has(:checked) .circle {
+  opacity: 0.45;
+}
+
+.task:has(:checked) .water-box {
+  background: #cfe3d3;
+}
+
+.task:has(:checked) .water-drop {
+  opacity: 0;
+}
+
+.task:has(:checked) .water-tick {
+  opacity: 1;
+}
+
+.section-title {
+  margin-top: 1.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.upcoming {
+  gap: 1rem;
+  margin-top: 0;
+}
+
+.upcoming li {
+  text-align: center;
+}
+
+.upcoming .plant-name,
+.upcoming .small-text {
+  display: block;
+}
+
+/* ---------- My garden and Plants ---------- */
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* auto-fill fits as many columns as there's room for, each at least 9.5rem
+   wide: two on a phone and five on a laptop, with no @media needed. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.875rem;
+  margin-top: 1.25rem;
+}
+
+/* My garden: the plant fills a green tile, with a white label at the bottom.
+   relative lets the absolute pieces inside place themselves against the tile. */
+.tile {
+  position: relative;
+  height: 15rem;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--leaf);
+}
+
+.tile-photo {
+  position: absolute;
+  top: 0.75rem;
+  bottom: 4rem;
+  width: 100%;
+  height: calc(100% - 4.75rem);
+}
+
+.tile-label {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.875rem;
+  background: var(--shell);
+}
+
+/* Plants: the card starts lower than the photo, so the plant rises out of it. */
+.card {
+  position: relative;
+  height: 17.5rem;
+}
+
+.card::before {
+  position: absolute;
+  inset: 4.5rem 0 0;
+  border-radius: 1.25rem;
+  background: var(--leaf-deep);
+  content: "";
+}
+
+.card-photo {
+  position: absolute;
+  top: 0;
+  left: 5%;
+  width: 90%;
+  height: 11.75rem;
+}
+
+.card .photo-missing {
+  top: 4.5rem;
+  height: 7.25rem;
+}
+
+.card-text {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.875rem;
+  color: white;
+}
+
+.card-fact {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+}
+
+.card-fact svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.card .btn-round {
+  position: absolute;
+  right: 0.375rem;
+  bottom: 0.75rem;
+}
+
+.search {
+  position: relative;
+  display: block;
+  margin-top: 1.25rem;
+}
+
+/* pointer-events: none lets a click on the icon reach the input under it. */
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 1.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  transform: translateY(-50%);
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+/* Extra space on the left, so the words start after the icon. */
+.search-input {
+  width: 100%;
+  height: 3.125rem;
+  padding: 0 1.25rem 0 3rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--mist);
+  font-size: 1rem;
+}
+
+.search-input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+/* ---------- Empty pages ---------- */
+
+.empty {
+  max-width: 20rem;
+  margin: 0 auto;
+  padding: 4rem 0;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 7rem;
+  height: 7rem;
+  padding: 2rem;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: white;
+}
+
+.empty-title {
+  margin-top: 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.empty-text {
+  margin: 0.25rem 0 1.5rem;
+  color: var(--ink-soft);
 }

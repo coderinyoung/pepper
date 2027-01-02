@@ -26,14 +26,14 @@ function Login() {
     <>
       <div>
         <form onSubmit={Signin} onClick={() => setErrorMsg(null)}>
-          <h1>login page</h1>
+          <h1>Welcome Back!</h1>
           <label>
-            Email :
+            Email
             <input name="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)}/>
           </label>
           <label>
             <br />
-            Password :
+            Password
             <input name="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)}/>
           </label>{" "}
           <br />

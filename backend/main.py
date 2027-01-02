@@ -19,9 +19,11 @@ from sqlalchemy.orm import Session
 
 app = FastAPI()
 
+origins = os.getenv("FRONTEND_URL", "http://localhost:5173").split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins='http://localhost:5173',
+    allow_origins=origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

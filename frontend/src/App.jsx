@@ -28,10 +28,10 @@ function Form() {
     function Option (){
     return(
       <div>
-       <button type="button" onClick={(e) => setFormOpt(false)}>
+       <button type="button" aria-pressed={!formOpt} onClick={(e) => setFormOpt(false)} >
         Sign up
       </button>
-      <button type="button" onClick={(e) => setFormOpt(true)}>
+      <button type="button" aria-pressed={formOpt}  onClick={(e) => setFormOpt(true)}>
         Login
       </button>{" "}
       <br />
